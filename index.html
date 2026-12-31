@@ -3,13 +3,13 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <meta name="theme-color" content="#070918" />
-  <title>For Humpty — 2027 ✨</title>
-  <meta name="description" content="THIS ONE IS FOR Shhhhhh.vani as the world knows her but mere liye toh tu mera Humpty hai." />
+  <meta name="theme-color" content="#090b1a" />
+  <title>For Humpty — Happy New Year 2027 ✨</title>
+  <meta name="description" content="A little midnight universe made for Shhhhhh.vani — mere liye mera Humpty. Happy New Year 2027!" />
 
   <!-- Open Graph for WhatsApp / Instagram link preview -->
-  <meta property="og:title" content="For Humpty — 2027 ✨" />
-  <meta property="og:description" content="Very very happy new year Humptyy. Always here for you." />
+  <meta property="og:title" content="Shhh... A New Year 2027 Surprise for Humpty ✨" />
+  <meta property="og:description" content="Open this when you're ready to smile. Happy New Year 2027!" />
   <meta property="og:type" content="website" />
 
   <!-- Expressive Google Fonts -->
@@ -23,10 +23,10 @@
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body class="locked">
-  <!-- Fullscreen Multi-Layer Canvas: Stars, Shooting Stars, Sky Lanterns, Peony/Willow/Heart Fireworks & Golden Dust -->
+  <!-- Fullscreen Interactive Starfield, Fireworks & Sparkle Canvas -->
   <canvas id="sky-canvas" aria-hidden="true"></canvas>
 
-  <!-- Ambient Painterly Bokeh & Subtle Film Grain -->
+  <!-- Soft Painterly Bokeh Orbs & Subtle Film Grain -->
   <div class="ambient-orbs" aria-hidden="true">
     <div class="orb orb-1"></div>
     <div class="orb orb-2"></div>
@@ -34,74 +34,77 @@
   </div>
   <div class="grain-overlay" aria-hidden="true"></div>
 
-  <!-- Top Scroll Progress Hairline -->
+  <!-- Top Scroll Progress Line -->
   <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
 
-  <!-- Minimal Floating HUD (Icon-First, Zero Extra Copy) -->
+  <!-- Floating HUD Controls (Shown after unwrapping) -->
   <header class="floating-hud" id="floatingHud">
     <div class="hud-left">
-      <div class="hud-pill hud-static">
+      <div class="hud-pill" style="cursor: default;">
         <span class="dot-live"></span>
-        <span>2027</span>
+        <span>2027 <span class="hud-label-hide-sm">· For Humpty</span></span>
       </div>
     </div>
     <div class="hud-right">
-      <button type="button" class="hud-pill" id="musicToggle" aria-label="Toggle music">
+      <button type="button" class="hud-pill" id="musicToggle" aria-label="Toggle gentle music box">
         <span class="hud-bars" aria-hidden="true"><span></span><span></span><span></span></span>
         <span id="musicIcon">♪</span>
+        <span id="musicLabel" class="hud-label-hide-sm">Music Box</span>
       </button>
       <button type="button" class="hud-pill" id="fireworksBtn" aria-label="Launch fireworks">
         <span>🎆</span>
+        <span class="hud-label-hide-sm">Light the Sky</span>
       </button>
     </div>
   </header>
 
   <!-- ========================================================================
-       OPENING MIDNIGHT CURTAIN (Live Fireworks Bloom Behind It)
+       CHAPTER 0: PRE-MIDNIGHT SECRET CURTAIN
        ======================================================================== -->
-  <div class="curtain" id="curtain" role="dialog" aria-modal="true" aria-label="Open 2027">
+  <div class="curtain" id="curtain" role="dialog" aria-modal="true" aria-label="New Year surprise envelope">
+    <p class="curtain-eyebrow">Shhh... a tiny secret before 2027 begins</p>
+
     <div class="countdown-pill" id="countdownPill">
       <span>✦</span>
-      <span id="countdownText">2027</span>
+      <span id="countdownText">Counting down to 2027:</span>
       <strong id="countdownClock">00:00:00</strong>
     </div>
 
-    <div class="gift-stage" id="giftStage" role="button" tabindex="0" aria-label="Open">
+    <div class="gift-stage" id="giftStage" title="Tap to peek">
       <div class="gift-halo" aria-hidden="true"></div>
-      <div class="gift-ring gift-ring-1" aria-hidden="true"></div>
-      <div class="gift-ring gift-ring-2" aria-hidden="true"></div>
       <div class="wax-envelope-badge">
         <div class="seal-circle">
-          <span class="seal-letter" id="curtainSealLetter">H</span>
+          <span class="seal-letter" id="curtainSealLetter">S</span>
         </div>
-        <div class="gift-name-swap" id="curtainNameSwap">
-          <span class="name-humpty">Humpty</span>
-        </div>
+        <div class="gift-to-label">Strictly Reserved For</div>
+        <div class="gift-name-swap" id="curtainNameSwap">Shhhhhh.vani</div>
+        <div class="gift-hint-line" id="curtainHintLine">tap the seal to see who I really mean...</div>
       </div>
     </div>
 
     <button type="button" class="btn-glow" id="unwrapBtn">
-      <span>Open</span>
-      <span aria-hidden="true">✦</span>
+      <span>Unwrap Your 2027 Surprise</span>
+      <span aria-hidden="true">✨</span>
     </button>
+    <p class="curtain-footnote">Best enjoyed with sound on · tap anywhere for fireworks later</p>
   </div>
 
   <!-- ========================================================================
-       MAIN EXPERIENCE — 100% PURE USER SCRIPT
+       MAIN EXPERIENCE
        ======================================================================== -->
   <main class="experience" id="experience">
 
-    <!-- SECTION 1: EXACT INTRO -->
+    <!-- CHAPTER 1: DRAMATIC INTRO HERO -->
     <section class="chapter hero" id="intro">
       <div class="year-ribbon reveal">
         <span>✦</span>
-        <span>2027</span>
+        <span>Happy New Year 2027</span>
         <span>✦</span>
       </div>
 
       <p class="intro-kicker reveal reveal-delay-1">THIS ONE IS FOR</p>
 
-      <h1 class="hero-world-name reveal reveal-delay-1" id="worldNameTap">
+      <h1 class="hero-world-name reveal reveal-delay-1" id="worldNameTap" title="Tap to switch vibe">
         Shhhhhh.vani
       </h1>
 
@@ -116,47 +119,168 @@
       <p class="hero-mere-liye reveal reveal-delay-2">but mere liye toh tu mera</p>
 
       <div class="hero-humpty-wrap reveal reveal-delay-3">
-        <span class="hero-orbit" aria-hidden="true"></span>
-        <span class="hero-humpty" id="humptyNameTap">Humpty</span>
+        <span class="hero-humpty" id="humptyNameTap" title="Tap for sparkles!">Humpty</span>
         <span class="hero-crown" aria-hidden="true">👑</span>
         <span class="hero-hai">hai</span>
       </div>
 
-      <a href="#letter" class="scroll-cue reveal reveal-delay-3" aria-label="Scroll to letter">
+      <!-- Interactive Lens Switcher -->
+      <div class="lens-switch reveal reveal-delay-3" role="group" aria-label="Switch mood lens">
+        <button type="button" class="lens-btn" id="lensWorldBtn">The World's View</button>
+        <button type="button" class="lens-btn is-active" id="lensHumptyBtn">Mere Liye ✨</button>
+      </div>
+      <p class="lens-caption reveal reveal-delay-3" id="lensCaption">
+        Warm chaos, dangerous smile, zero tension allowed.
+      </p>
+
+      <a href="#journey" class="scroll-cue reveal reveal-delay-3">
+        <span>Scroll slowly, Humpty</span>
         <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <path d="M12 5v14M19 12l-7 7-7-7" />
         </svg>
       </a>
     </section>
 
-    <!-- SECTION 2: THE VERBATIM LETTER (3D SEALED ENVELOPE → PARCHMENT) -->
-    <section class="chapter letter-section" id="letter">
+    <!-- CHAPTER 2: HOW IT STARTED VS. NOW -->
+    <section class="chapter" id="journey">
+      <div class="chapter-header reveal">
+        <span class="chapter-eyebrow">✦ Chapter One ✦</span>
+        <h2 class="chapter-title">From a Quiet Wish to <em>Family</em></h2>
+        <p class="chapter-subtitle">
+          Funny how the best chapters never even announce themselves when they start.
+        </p>
+      </div>
+
+      <div class="timeline">
+        <article class="timeline-item reveal">
+          <div class="timeline-node" aria-hidden="true">🌙</div>
+          <div class="timeline-card">
+            <div class="timeline-tag">Last Year</div>
+            <h3>We Barely Knew Each Other</h3>
+            <p>Hum tumko jante bhi nhi the — just a quiet little wish somewhere in the heart.</p>
+            <span class="timeline-quote">"buss mann tha baat krne ka..."</span>
+          </div>
+        </article>
+
+        <article class="timeline-item reveal reveal-delay-1">
+          <div class="timeline-node" aria-hidden="true">✨</div>
+          <div class="timeline-card">
+            <div class="timeline-tag">The Universe Listened</div>
+            <h3>Bhagwan Said, "Say Less."</h3>
+            <p>We weren't even looking for a new friend — aur tumse baat krke ayesa lga ki bohot din se jante hai.</p>
+            <span class="timeline-quote">"itna jaldi wish pura kr diya."</span>
+          </div>
+        </article>
+
+        <article class="timeline-item reveal reveal-delay-2">
+          <div class="timeline-node" aria-hidden="true">😂</div>
+          <div class="timeline-card">
+            <div class="timeline-tag">Somewhere In Between</div>
+            <h3>Laughs &amp; Stupid Moments</h3>
+            <p>Bohot kam time main bohot jldi connect ho gye. No filters, no fear — just real friendship.</p>
+            <span class="timeline-quote">"life would hit completely different without you."</span>
+          </div>
+        </article>
+
+        <article class="timeline-item reveal reveal-delay-3">
+          <div class="timeline-node" aria-hidden="true">💛</div>
+          <div class="timeline-card">
+            <div class="timeline-tag">Stepping Into 2027</div>
+            <h3>My First Phone Call Person</h3>
+            <p>Ab toh ayesa hai ki life main kuch bhi ho, sbse pehle tumhe btane ka mann krta hai.</p>
+            <span class="timeline-quote">"one bond I never want to lose."</span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- CHAPTER 3: THE TACTILE ENVELOPE & VERBATIM LETTER -->
+    <section class="chapter" id="letter">
+      <div class="chapter-header reveal">
+        <span class="chapter-eyebrow">✦ Chapter Two ✦</span>
+        <h2 class="chapter-title">The <em>Letter</em> I Never Usually Write</h2>
+        <p class="chapter-subtitle">
+          Break the wax seal whenever you're ready. Warning: slight emotional honesty ahead.
+        </p>
+      </div>
+
       <div class="letter-stage reveal">
-        <!-- Closed 3D Wax-Sealed Envelope -->
-        <div class="envelope-wrapper" id="envelopeWrapper" role="button" tabindex="0" aria-label="Open letter">
-          <div class="envelope-glow" aria-hidden="true"></div>
+        <!-- Sealed Envelope -->
+        <div class="envelope-wrapper" id="envelopeWrapper" role="button" tabindex="0" aria-label="Open letter envelope">
           <div class="envelope-body">
             <div class="envelope-fold-left" aria-hidden="true"></div>
             <div class="envelope-fold-right" aria-hidden="true"></div>
             <div class="envelope-fold-bottom" aria-hidden="true"></div>
             <div class="envelope-flap" aria-hidden="true"></div>
-            <button type="button" class="envelope-seal-btn" id="openEnvelopeBtn" aria-label="Break seal">
+            <button type="button" class="envelope-seal-btn" id="openEnvelopeBtn" aria-label="Break wax seal and read letter">
               <span>H</span>
             </button>
-            <div class="envelope-address">Dear Humpty,</div>
+            <div class="envelope-address">To: Mera Humpty ✦</div>
           </div>
+          <p class="envelope-prompt">Tap the golden <strong>H</strong> wax seal to unfold your letter</p>
         </div>
 
-        <!-- Unfolded Keepsake Parchment Letter (Typewriter Glow Only) -->
+        <!-- Unfolded Keepsake Letter -->
         <div class="letter-paper-wrap" id="letterPaperWrap">
+          <div class="letter-toolbar">
+            <div class="letter-mode-group" role="group" aria-label="Letter reading mode">
+              <button type="button" class="letter-mode-btn is-active" id="modeFullBtn">Full Letter</button>
+              <button type="button" class="letter-mode-btn" id="modeTypeBtn">Typewriter Glow</button>
+            </div>
+            <button type="button" class="letter-refold-btn" id="refoldBtn">Fold Back Envelope</button>
+          </div>
+
           <article class="letter-paper" id="letterPaper">
-            <h2 class="letter-salutation">Dear Humpty,</h2>
+            <div class="letter-top-meta">
+              <span class="letter-stamp">New Year Keepsake · 2027</span>
+              <span class="letter-date">31 Dec 2026 → 01 Jan 2027</span>
+            </div>
 
-            <!-- Typewriter Glow Container (Writes Once & Stays) -->
-            <div class="letter-body" id="letterTypeContent"></div>
+            <h3 class="letter-salutation">Dear Humpty,</h3>
 
-            <div class="letter-signoff" id="letterSignoff">
-              <div class="signoff-text">Very very happy new year Humptyy. Always here for you.</div>
+            <!-- Full Formatted Verbatim Mode -->
+            <div class="letter-body" id="letterFullContent">
+              <p>
+                How strange it is ki last year tk toh hum tumko jante bhi nhi the buss mann tha baat krne ka aur bhagwan ne wo wish itna jaldi pura bhi kr diya. Bohot kam time main bohot jldi connect ho gye hum tumse aur ab toh ayesa hai ki life main kuch bhi ho toh sbse Pehle tumhe btane ka mann krta hai.
+              </p>
+
+              <p>
+                Somewhere between the laughs and the stupid moments you became a family and honestly life would hit completely different without you. Tumhare sath hum uss waqt mile jb hum kisi naya dost dhund bhi nhi rhe the aur tumse baat krke ayesa lga ki isko toh bohot din se jante hai.
+              </p>
+
+              <p>
+                I know ye saal tumhare liye bohot tough tha but wo bolte hai na
+                <span class="letter-highlight">"Bura waqt hai kaat jyega".</span>
+                Tumhara success humko Khushi deta hai aur tumhara gir jaana humko chot pahuchata hai. So i just want to say you that you are the best person i have ever met and the closest one jiske sath hum kuch bhi bol dete hai without fear. I consider you as my best friend and i admire you a lotttt.
+              </p>
+
+              <p>
+                I pray that 2027 is your year. You achieve everything you want. I wish all the 365 days brings you never ending unlimited happiness. Please Humpty humesha haste rho aur khus rho yrr ye tension wala face tumhare main suit nhi krta.
+              </p>
+
+              <p>
+                Just keep one thing in mind chahe tumhare life main kitna bhi tough time aye, ya kabhi bhi dil bhaari lge, kabhi bhi gussa aye kisiko gaali dene ka mann kre, aur kabhi bhi rone ka mann kre
+                <span class="letter-highlight">(Pagal bilkul maat rona tere aankh main aansu humse nhi dekha jyega)</span>
+                you have me always there to listen you and solve all your problems.
+              </p>
+
+              <p>
+                Yr ye sb emotional baatein hum nhi krte hai kabhi bhi but you are that one bond i never want to lose. I am always proud of you for who you are and for this year i will pray that everyday brings you loads of smile and unlimited happiness.
+              </p>
+
+              <blockquote class="letter-quote-card">
+                One more thing i want to tell you from the bottom of my heart "Tum Jaisi ho bilkul perfect ho buss khud pe daya krna band kro aur khudse pyar krna seekho.....tumhare smile kitni dangerous hai pta hai??!"
+              </blockquote>
+            </div>
+
+            <!-- Typewriter Mode Container -->
+            <div class="letter-body" id="letterTypeContent" style="display: none;"></div>
+
+            <div class="letter-signoff">
+              <div>
+                <div class="signoff-text">Very very happy new year Humptyy.</div>
+                <span class="signoff-sub">Always here for you. ✦</span>
+              </div>
               <div class="signoff-seal" aria-hidden="true">H</div>
             </div>
           </article>
@@ -164,35 +288,247 @@
       </div>
     </section>
 
-    <!-- SECTION 3: PHOTO MEMORIES GALLERY (Ready for photos — shown once photos are added) -->
-    <section class="chapter gallery-section" id="memories" hidden>
-      <div class="polaroid-grid" id="polaroidGrid"></div>
-    </section>
-
-    <!-- SECTION 4: GRAND 2027 FIREWORKS FINALE -->
-    <section class="chapter finale" id="finale">
-      <div class="big-2027 reveal" id="big2027" role="button" tabindex="0" aria-label="Launch fireworks finale">2027</div>
-
-      <h2 class="finale-wish reveal reveal-delay-1">Very very happy new year Humptyy.</h2>
-      <p class="finale-sub reveal reveal-delay-2">Always here for you.</p>
-
-      <div class="finale-actions reveal reveal-delay-2">
-        <button type="button" class="btn-glow" id="finaleBurstBtn">
-          <span>🎆</span>
-          <span>2027</span>
-          <span>✨</span>
-        </button>
+    <!-- CHAPTER 4: HUMPTY'S EMERGENCY SUPPORT KIT -->
+    <section class="chapter" id="kit">
+      <div class="chapter-header reveal">
+        <span class="chapter-eyebrow">✦ Chapter Three ✦</span>
+        <h2 class="chapter-title">Humpty's <em>Emergency</em> Support Kit</h2>
+        <p class="chapter-subtitle">
+          Bookmark this corner for the tough days. Tap any card to flip it open.
+        </p>
       </div>
 
-      <button type="button" class="replay-btn reveal reveal-delay-3" id="replayBtn" aria-label="Replay">↺</button>
+      <div class="kit-grid">
+        <!-- Card 1 -->
+        <div class="flip-card reveal" role="button" tabindex="0" aria-label="Open when dil bhaari lage">
+          <div class="flip-inner">
+            <div class="flip-face flip-front">
+              <div class="flip-icon" aria-hidden="true">🫂</div>
+              <div>
+                <div class="flip-tag">Open When...</div>
+                <h3>Kabhi dil bhaari lage</h3>
+              </div>
+              <span class="flip-hint">Tap to open ↻</span>
+            </div>
+            <div class="flip-face flip-back">
+              <div class="flip-back-quote">"Bura waqt hai, kaat jyega."</div>
+              <p class="flip-back-text">
+                Deep breath le. You don't have to carry everything alone — call or text me, I'm always here to listen and solve it with you.
+              </p>
+              <span class="flip-hint" style="justify-content: center;">Tap to flip back ↺</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 2 (Interactive Vent Button) -->
+        <div class="flip-card reveal reveal-delay-1" id="ventCard" role="button" tabindex="0" aria-label="Open when gussa aaye">
+          <div class="flip-inner">
+            <div class="flip-face flip-front">
+              <div class="flip-icon" aria-hidden="true">😤</div>
+              <div>
+                <div class="flip-tag">Open When...</div>
+                <h3>Kisiko gaali dene ka mann kare</h3>
+              </div>
+              <span class="flip-hint">Tap to open ↻</span>
+            </div>
+            <div class="flip-face flip-back">
+              <div class="flip-back-quote">Authorized Vent Zone!</div>
+              <p class="flip-back-text">
+                Tap below to release gussa into the sky (then tell me full tea so we can judge them together).
+              </p>
+              <button type="button" class="mini-action-btn" id="ventBtn">Release Gussa puff 💨</button>
+              <div class="vent-status" id="ventStatus"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 3 -->
+        <div class="flip-card reveal reveal-delay-2" id="cryCard" role="button" tabindex="0" aria-label="Open when rone ka mann kare">
+          <div class="flip-inner">
+            <div class="flip-face flip-front">
+              <div class="flip-icon" aria-hidden="true">🥹</div>
+              <div>
+                <div class="flip-tag">Open When...</div>
+                <h3>Kabhi rone ka mann kare</h3>
+              </div>
+              <span class="flip-hint">Tap to open ↻</span>
+            </div>
+            <div class="flip-face flip-back">
+              <div class="flip-back-quote">Oye pagal! Bilkul mat rona.</div>
+              <p class="flip-back-text">
+                Tere aankh main aansu humse nhi dekha jyega. Ye tension wala face bilkul suit nhi krta.
+              </p>
+              <button type="button" class="mini-action-btn" id="fixSmileBtn">Tap for Emergency Sparkles ✨</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 4 -->
+        <div class="flip-card reveal reveal-delay-3" role="button" tabindex="0" aria-label="Open when you doubt yourself">
+          <div class="flip-inner">
+            <div class="flip-face flip-front">
+              <div class="flip-icon" aria-hidden="true">🪞</div>
+              <div>
+                <div class="flip-tag">Open When...</div>
+                <h3>Khud pe shak hone lage</h3>
+              </div>
+              <span class="flip-hint">Tap to open ↻</span>
+            </div>
+            <div class="flip-face flip-back">
+              <div class="flip-back-quote">"Tum jaisi ho, bilkul perfect ho."</div>
+              <p class="flip-back-text">
+                Khud pe daya krna band kro aur khudse pyar krna seekho. And remember — tumhari smile kitni dangerous hai!
+              </p>
+              <span class="flip-hint" style="justify-content: center;">Tap to flip back ↺</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CHAPTER 5: 365 WISH JAR & SKY LANTERN RELEASER -->
+    <section class="chapter" id="wishes">
+      <div class="chapter-header reveal">
+        <span class="chapter-eyebrow">✦ Chapter Four ✦</span>
+        <h2 class="chapter-title">365 Days of <em>Unlimited</em> Happiness</h2>
+        <p class="chapter-subtitle">
+          Pick a little blessing for 2027, then float your own secret wish up into the night sky.
+        </p>
+      </div>
+
+      <div class="wishes-grid">
+        <!-- Wish Jar -->
+        <div class="glass-panel reveal">
+          <h3 class="panel-title">The 2027 Wish Jar</h3>
+          <p class="panel-desc">Shake the jar for a random tiny prophecy for one of your 365 days.</p>
+
+          <div class="jar-stage" id="jarStage" role="button" tabindex="0" aria-label="Pull a wish from the jar">
+            <svg class="jar-svg" viewBox="0 0 160 180" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <!-- Cork Lid -->
+              <rect x="48" y="14" width="64" height="18" rx="6" fill="url(#corkGrad)" />
+              <rect x="44" y="28" width="72" height="10" rx="5" fill="#f6c978" fill-opacity="0.7" />
+              <!-- Glass Body -->
+              <path d="M48 38C48 48 26 56 26 84V142C26 158 38 168 56 168H104C122 168 134 158 134 142V84C134 56 112 48 112 38H48Z" fill="url(#jarGlass)" stroke="#ffe4a8" stroke-opacity="0.55" stroke-width="2" />
+              <!-- Folded Paper Stars Inside -->
+              <g>
+                <polygon points="58,142 64,132 70,142" fill="#f6c978" opacity="0.92" />
+                <rect x="74" y="128" width="18" height="18" rx="4" transform="rotate(14 83 137)" fill="#f6a8bc" opacity="0.9" />
+                <rect x="92" y="134" width="17" height="17" rx="4" transform="rotate(-18 100 142)" fill="#ffe4a8" opacity="0.95" />
+                <rect x="46" y="114" width="18" height="18" rx="4" transform="rotate(-12 55 123)" fill="#ffcfb0" opacity="0.88" />
+                <rect x="68" y="106" width="18" height="18" rx="4" transform="rotate(24 77 115)" fill="#fff4d6" opacity="0.92" />
+                <rect x="94" y="112" width="16" height="16" rx="4" transform="rotate(8 102 120)" fill="#f6c978" opacity="0.85" />
+                <circle cx="80" cy="88" r="3" fill="#fff7eb" opacity="0.9" />
+                <circle cx="62" cy="96" r="2.2" fill="#ffe4a8" opacity="0.8" />
+                <circle cx="102" cy="94" r="2.6" fill="#f6a8bc" opacity="0.85" />
+              </g>
+              <!-- Glass Highlight -->
+              <path d="M40 78C38 102 38 124 42 146" stroke="#fffaf0" stroke-opacity="0.36" stroke-width="5" stroke-linecap="round" />
+              <!-- Label -->
+              <rect x="52" y="68" width="56" height="24" rx="8" fill="#fdf4e4" fill-opacity="0.92" />
+              <text x="80" y="84" text-anchor="middle" font-family="Georgia, serif" font-style="italic" font-size="13" fill="#5e3a1c" font-weight="700">2027</text>
+              <defs>
+                <linearGradient id="corkGrad" x1="48" y1="14" x2="112" y2="32" gradientUnits="userSpaceOnUse">
+                  <stop stop-color="#d59e62" />
+                  <stop offset="1" stop-color="#9e6632" />
+                </linearGradient>
+                <linearGradient id="jarGlass" x1="26" y1="38" x2="134" y2="168" gradientUnits="userSpaceOnUse">
+                  <stop stop-color="#fff6e8" stop-opacity="0.22" />
+                  <stop offset="0.6" stop-color="#f6c978" stop-opacity="0.08" />
+                  <stop offset="1" stop-color="#f6a8bc" stop-opacity="0.14" />
+                </linearGradient>
+              </defs>
+            </svg>
+          </div>
+
+          <div class="wish-note-display" id="wishNoteDisplay">
+            <span class="wish-day-badge" id="wishDayBadge">Ready when you are</span>
+            <p class="wish-note-text" id="wishNoteText">Tap the jar to pull your first 2027 wish ✦</p>
+          </div>
+
+          <button type="button" class="btn-glow" id="pullWishBtn" style="padding: 12px 26px; font-size: 0.9rem;">
+            Pull a 2027 Wish ✨
+          </button>
+        </div>
+
+        <!-- Sky Lantern Releaser -->
+        <div class="glass-panel reveal reveal-delay-1">
+          <h3 class="panel-title">Light a Wish Lantern</h3>
+          <p class="panel-desc">Write one secret wish for 2027 and watch it float into the stars. Only the sky reads it.</p>
+
+          <div class="lantern-visual" aria-hidden="true">
+            <div class="lantern-glow-bg"></div>
+            <svg viewBox="0 0 100 120" width="96" height="118" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M22 36C22 20 34 12 50 12C66 12 78 20 78 36L72 86C71 92 64 96 50 96C36 96 29 92 28 86L22 36Z" fill="url(#lanternGrad)" stroke="#ffefc4" stroke-width="1.5" stroke-opacity="0.7" />
+              <ellipse cx="50" cy="92" rx="16" ry="5" fill="#703612" />
+              <ellipse cx="50" cy="74" rx="12" ry="16" fill="#fff9dc" fill-opacity="0.75" />
+              <path d="M36 16C34 40 34 68 38 92" stroke="#d17b32" stroke-opacity="0.35" stroke-width="1.5" />
+              <path d="M64 16C66 40 66 68 62 92" stroke="#d17b32" stroke-opacity="0.35" stroke-width="1.5" />
+              <defs>
+                <radialGradient id="lanternGrad" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(50 64) rotate(90) scale(52 40)">
+                  <stop stop-color="#fff8d6" />
+                  <stop offset="0.52" stop-color="#f7b952" />
+                  <stop offset="1" stop-color="#c95d28" />
+                </radialGradient>
+              </defs>
+            </svg>
+          </div>
+
+          <form class="lantern-form" id="lanternForm">
+            <input
+              type="text"
+              class="lantern-input"
+              id="lanternInput"
+              maxlength="70"
+              placeholder="Write your secret 2027 wish here..."
+              autocomplete="off"
+            />
+            <button type="submit" class="btn-glow" style="padding: 12px 26px; font-size: 0.9rem; width: 100%;">
+              Light &amp; Release Lantern 🏮
+            </button>
+          </form>
+          <p class="lantern-feedback" id="lanternFeedback"></p>
+          <p class="lantern-count-chip" id="lanternCountChip">Saved privately in your browser</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- CHAPTER 6: GRAND FINALE -->
+    <section class="chapter finale" id="finale">
+      <p class="chapter-eyebrow reveal">✦ Here's To Everything Ahead ✦</p>
+
+      <div class="big-2027 reveal reveal-delay-1" id="big2027" title="Tap for fireworks!">2027</div>
+
+      <h2 class="finale-wish reveal reveal-delay-1">Happy New Year, Humptyy!</h2>
+      <p class="finale-sub reveal reveal-delay-2">
+        May this be your loudest laugh, your biggest win, and your happiest year yet.
+        Zero tension face allowed — only that dangerous smile.
+      </p>
+
+      <button type="button" class="btn-glow reveal reveal-delay-2" id="finaleBurstBtn" style="padding: 16px 36px; font-size: 1.02rem;">
+        Press for Unlimited Smiles ✦
+      </button>
+
+      <div>
+        <div class="smile-counter-wrap reveal reveal-delay-3">
+          <span>Smiles unlocked:</span>
+          <strong id="smileCount">0</strong>
+          <span>/ ∞</span>
+        </div>
+      </div>
+
+      <p class="sky-tap-hint reveal reveal-delay-3">Psst — tap anywhere in the night sky to launch fireworks 🎆</p>
+
+      <footer class="footer-sign reveal reveal-delay-3">
+        <p class="footer-note">
+          Made with zero emotional awkwardness (okay, maybe a little) — always proud of you, always here for you. 💛
+        </p>
+        <button type="button" class="replay-btn" id="replayBtn">↺ Replay from the beginning</button>
+      </footer>
     </section>
   </main>
 
-  <!-- Photo Lightbox (Active once photos are added) -->
-  <div class="lightbox" id="lightbox" hidden role="dialog" aria-modal="true" aria-label="Photo view">
-    <button type="button" class="lightbox-close" id="lightboxClose" aria-label="Close">×</button>
-    <img id="lightboxImg" src="" alt="" />
-  </div>
+  <!-- Toast Notification -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <script src="script.js"></script>
 </body>
