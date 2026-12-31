@@ -41,11 +41,8 @@
   const envelopeWrapper = document.getElementById('envelopeWrapper');
   const openEnvelopeBtn = document.getElementById('openEnvelopeBtn');
   const letterPaperWrap = document.getElementById('letterPaperWrap');
-  const modeFullBtn = document.getElementById('modeFullBtn');
-  const modeTypeBtn = document.getElementById('modeTypeBtn');
-  const refoldBtn = document.getElementById('refoldBtn');
-  const letterFullContent = document.getElementById('letterFullContent');
   const letterTypeContent = document.getElementById('letterTypeContent');
+  const letterSignoff = document.getElementById('letterSignoff');
 
   const memoriesSection = document.getElementById('memories');
   const polaroidGrid = document.getElementById('polaroidGrid');
@@ -761,65 +758,147 @@
   }, { passive: true });
 
   // --------------------------------------------------------------------------
-  // ENVELOPE UNFOLD & EXACT VERBATIM TYPEWRITER MODE
+  // ENVELOPE UNFOLD & HIGHLIGHTED TYPEWRITER GLOW (Writes Once & Stays!)
   // --------------------------------------------------------------------------
-  const verbatimParagraphs = [
-    'How strange it is ki last year tk toh hum tumko jante bhi nhi the buss mann tha baat krne ka aur bhagwan ne wo wish itna jaldi pura bhi kr diya. Bohot kam time main bohot jldi connect ho gye hum tumse aur ab toh ayesa hai ki life main kuch bhi ho toh sbse Pehle tumhe btane ka mann krta hai.',
-    'Somewhere between the laughs and the stupid moments you became a family and honestly life would hit completely different without you. Tumhare sath hum uss waqt mile jb hum kisi naya dost dhund bhi nhi rhe the aur tumse baat krke ayesa lga ki isko toh bohot din se jante hai.',
-    'I know ye saal tumhare liye bohot tough tha but wo bolte hai na "Bura waqt hai kaat jyega". Tumhara success humko Khushi deta hai aur tumhara gir jaana humko chot pahuchata hai. So i just want to say you that you are the best person i have ever met and the closest one jiske sath hum kuch bhi bol dete hai without fear. I consider you as my best friend and i admire you a lotttt.',
-    'I pray that 2027 is your year. You achieve everything you want. I wish all the 365 days brings you never ending unlimited happiness. Please Humpty humesha haste rho aur khus rho yrr ye tension wala face tumhare main suit nhi krta.',
-    'Just keep one thing in mind chahe tumhare life main kitna bhi tough time aye, ya kabhi bhi dil bhaari lge, kabhi bhi gussa aye kisiko gaali dene ka mann kre, aur kabhi bhi rone ka mann kre(Pagal bilkul maat rona tere aankh main aansu humse nhi dekha jyega) you have me always there to listen you and solve all your problems.',
-    'Yr ye sb emotional baatein hum nhi krte hai kabhi bhi but you are that one bond i never want to lose. I am always proud of you for who you are and for this year i will pray that everyday brings you loads of smile and unlimited happiness.',
-    'One more thing i want to tell you from the bottom of my heart "Tum Jaisi ho bilkul perfect ho buss khud pe daya krna band kro aur khudse pyar krna seekho.....tumhare smile kitni dangerous hai pta hai??!"'
+  const letterBlocks = [
+    {
+      tag: 'p',
+      segments: [
+        { text: 'How strange it is ki last year tk toh hum tumko jante bhi nhi the buss mann tha baat krne ka aur bhagwan ne wo wish itna jaldi pura bhi kr diya. Bohot kam time main bohot jldi connect ho gye hum tumse aur ab toh ayesa hai ki life main kuch bhi ho toh sbse Pehle tumhe btane ka mann krta hai.' }
+      ]
+    },
+    {
+      tag: 'p',
+      segments: [
+        { text: 'Somewhere between the laughs and the stupid moments you became a family and honestly life would hit completely different without you. Tumhare sath hum uss waqt mile jb hum kisi naya dost dhund bhi nhi rhe the aur tumse baat krke ayesa lga ki isko toh bohot din se jante hai.' }
+      ]
+    },
+    {
+      tag: 'p',
+      segments: [
+        { text: 'I know ye saal tumhare liye bohot tough tha but wo bolte hai na ' },
+        { text: '"Bura waqt hai kaat jyega".', highlight: true },
+        { text: ' Tumhara success humko Khushi deta hai aur tumhara gir jaana humko chot pahuchata hai. So i just want to say you that you are the best person i have ever met and the closest one jiske sath hum kuch bhi bol dete hai without fear. I consider you as my best friend and i admire you a lotttt.' }
+      ]
+    },
+    {
+      tag: 'p',
+      segments: [
+        { text: 'I pray that 2027 is your year. You achieve everything you want. I wish all the 365 days brings you never ending unlimited happiness. Please Humpty humesha haste rho aur khus rho yrr ye tension wala face tumhare main suit nhi krta.' }
+      ]
+    },
+    {
+      tag: 'p',
+      segments: [
+        { text: 'Just keep one thing in mind chahe tumhare life main kitna bhi tough time aye, ya kabhi bhi dil bhaari lge, kabhi bhi gussa aye kisiko gaali dene ka mann kre, aur kabhi bhi rone ka mann kre' },
+        { text: '(Pagal bilkul maat rona tere aankh main aansu humse nhi dekha jyega)', highlight: true },
+        { text: ' you have me always there to listen you and solve all your problems.' }
+      ]
+    },
+    {
+      tag: 'p',
+      segments: [
+        { text: 'Yr ye sb emotional baatein hum nhi krte hai kabhi bhi but you are that one bond i never want to lose. I am always proud of you for who you are and for this year i will pray that everyday brings you loads of smile and unlimited happiness.' }
+      ]
+    },
+    {
+      tag: 'blockquote',
+      className: 'letter-quote-card',
+      segments: [
+        { text: 'One more thing i want to tell you from the bottom of my heart "Tum Jaisi ho bilkul perfect ho buss khud pe daya krna band kro aur khudse pyar krna seekho.....tumhare smile kitni dangerous hai pta hai??!"' }
+      ]
+    }
   ];
 
+  let letterStarted = false;
+  let letterFinished = false;
   let typewriterTimer = null;
-  function stopTypewriter() { clearTimeout(typewriterTimer); }
 
-  function startTypewriter() {
-    stopTypewriter();
-    letterFullContent.style.display = 'none';
-    letterTypeContent.style.display = 'block';
+  function startTypewriterOnce() {
+    if (letterStarted || letterFinished) return;
+    letterStarted = true;
     letterTypeContent.innerHTML = '';
 
-    let pIdx = 0;
-    let cIdx = 0;
-    let pEl = document.createElement('p');
     const caret = document.createElement('span');
     caret.className = 'type-caret';
-    letterTypeContent.appendChild(pEl);
+
+    let bIdx = 0;
+    let sIdx = 0;
+    let cIdx = 0;
+    let blockEl = null;
+    let segNode = null;
+
+    function createBlock() {
+      const blk = letterBlocks[bIdx];
+      blockEl = document.createElement(blk.tag);
+      if (blk.className) blockEl.className = blk.className;
+      letterTypeContent.appendChild(blockEl);
+      sIdx = 0;
+      cIdx = 0;
+      createSegment();
+    }
+
+    function createSegment() {
+      const seg = letterBlocks[bIdx].segments[sIdx];
+      if (seg.highlight) {
+        segNode = document.createElement('span');
+        segNode.className = 'letter-highlight';
+        blockEl.appendChild(segNode);
+      } else {
+        segNode = document.createTextNode('');
+        blockEl.appendChild(segNode);
+      }
+      blockEl.appendChild(caret);
+    }
 
     function step() {
-      if (pIdx >= verbatimParagraphs.length) { caret.remove(); return; }
-      const text = verbatimParagraphs[pIdx];
-      if (cIdx <= text.length) {
-        pEl.textContent = text.slice(0, cIdx);
-        pEl.appendChild(caret);
+      if (bIdx >= letterBlocks.length) {
+        caret.remove();
+        letterFinished = true;
+        letterSignoff.classList.add('is-shown');
+        burstCelebration(3);
+        return;
+      }
+
+      const seg = letterBlocks[bIdx].segments[sIdx];
+      const text = seg.text;
+
+      if (cIdx < text.length) {
         cIdx++;
+        if (seg.highlight) {
+          segNode.textContent = text.slice(0, cIdx);
+        } else {
+          segNode.nodeValue = text.slice(0, cIdx);
+        }
+        // Keep caret right after active segment
+        blockEl.appendChild(caret);
+
         const ch = text[cIdx - 1];
-        const delay = ch === '.' || ch === '?' || ch === '!' ? 150 : ch === ',' ? 60 : 20;
+        const delay = prefersReducedMotion ? 1 : (ch === '.' || ch === '?' || ch === '!' ? 150 : ch === ',' ? 65 : 22);
         typewriterTimer = setTimeout(step, delay);
       } else {
-        pIdx++;
-        cIdx = 0;
-        if (pIdx < verbatimParagraphs.length) {
-          pEl = document.createElement('p');
-          letterTypeContent.appendChild(pEl);
-          typewriterTimer = setTimeout(step, 300);
+        sIdx++;
+        if (sIdx < letterBlocks[bIdx].segments.length) {
+          cIdx = 0;
+          createSegment();
+          typewriterTimer = setTimeout(step, 30);
         } else {
-          caret.remove();
+          bIdx++;
+          if (bIdx < letterBlocks.length) {
+            createBlock();
+            typewriterTimer = setTimeout(step, 340);
+          } else {
+            caret.remove();
+            letterFinished = true;
+            letterSignoff.classList.add('is-shown');
+            burstCelebration(4);
+          }
         }
       }
     }
-    step();
-  }
 
-  function showFullLetter() {
-    stopTypewriter();
-    letterTypeContent.style.display = 'none';
-    letterFullContent.style.display = 'block';
-    modeFullBtn.classList.add('is-active');
-    modeTypeBtn.classList.remove('is-active');
+    createBlock();
+    step();
   }
 
   function openEnvelope() {
@@ -837,6 +916,7 @@
       letterPaperWrap.classList.add('is-open');
       requestAnimationFrame(() => letterPaperWrap.classList.add('is-shown'));
       letterPaperWrap.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      setTimeout(startTypewriterOnce, 450);
     }, 620);
   }
 
@@ -845,23 +925,6 @@
     if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openEnvelope(); }
   });
   openEnvelopeBtn.addEventListener('click', (e) => { e.stopPropagation(); openEnvelope(); });
-
-  refoldBtn.addEventListener('click', () => {
-    stopTypewriter();
-    showFullLetter();
-    letterPaperWrap.classList.remove('is-shown');
-    setTimeout(() => {
-      letterPaperWrap.classList.remove('is-open');
-      envelopeWrapper.classList.remove('is-hidden', 'opening');
-    }, 350);
-  });
-
-  modeFullBtn.addEventListener('click', showFullLetter);
-  modeTypeBtn.addEventListener('click', () => {
-    modeTypeBtn.classList.add('is-active');
-    modeFullBtn.classList.remove('is-active');
-    startTypewriter();
-  });
 
   // --------------------------------------------------------------------------
   // FINALE GRAND FIREWORKS SHOW

@@ -874,6 +874,13 @@ body.locked {
   align-items: center;
   justify-content: space-between;
   gap: 16px;
+  opacity: 0;
+  transform: translateY(10px);
+  transition: opacity 0.9s var(--ease-spring), transform 0.9s var(--ease-spring);
+}
+.letter-signoff.is-shown {
+  opacity: 1;
+  transform: translateY(0);
 }
 .signoff-text {
   font-family: var(--font-hand);
@@ -901,13 +908,24 @@ body.locked {
 
 .type-caret {
   display: inline-block;
-  width: 2px; height: 1.15em;
-  background: #c9862d;
+  width: 2.5px; height: 1.15em;
+  background: #d9953c;
+  box-shadow: 0 0 8px rgba(246, 201, 120, 0.85);
   margin-left: 3px;
   vertical-align: -0.2em;
-  animation: blinkCaret 0.75s step-end infinite;
+  animation: blinkCaret 0.72s step-end infinite;
 }
 @keyframes blinkCaret { 50% { opacity: 0; } }
+
+/* Subtle glowing highlight reveal as typewriter writes */
+.letter-highlight {
+  background: linear-gradient(120deg, rgba(246, 201, 120, 0.42) 0%, rgba(246, 168, 188, 0.34) 100%);
+  padding: 2px 6px;
+  border-radius: 6px;
+  font-weight: 600;
+  color: #2c170f;
+  box-shadow: 0 0 14px rgba(246, 201, 120, 0.25);
+}
 
 /* ============================================================================
    SECTION 3: POLAROID PHOTO MEMORIES GALLERY (Ready for Her Photos)
