@@ -1718,6 +1718,86 @@ body.mode-world .lens-btn.is-active {
   }
 }
 
+/* ============================================================================
+   HUMPTY SPOTLIGHT POLAROID PORTRAIT
+   ============================================================================ */
+.portrait-chapter {
+  padding-top: 20px;
+  padding-bottom: clamp(44px, 7vw, 76px);
+  display: flex;
+  justify-content: center;
+}
+.portrait-wrap {
+  position: relative;
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+}
+.portrait-halo {
+  position: absolute;
+  inset: -40px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(246, 201, 120, 0.3), rgba(246, 168, 188, 0.18) 48%, transparent 72%);
+  filter: blur(22px);
+  animation: haloPulse 3.8s ease-in-out infinite;
+  pointer-events: none;
+}
+.polaroid-hero {
+  position: relative;
+  width: min(320px, 84vw);
+  padding: 14px 14px 22px;
+  border-radius: 10px;
+  background: linear-gradient(180deg, #fffdf8 0%, #f5ebd8 100%);
+  box-shadow:
+    0 34px 85px rgba(0, 0, 0, 0.58),
+    0 0 0 1px rgba(246, 201, 120, 0.45),
+    0 0 54px rgba(246, 201, 120, 0.22);
+  transform: rotate(-2deg);
+  transition: transform 0.45s var(--ease-bounce), box-shadow 0.45s ease;
+  animation: polaroidFloat 6s ease-in-out infinite;
+}
+.polaroid-hero:hover {
+  transform: rotate(0deg) translateY(-8px) scale(1.03);
+  box-shadow:
+    0 42px 96px rgba(0, 0, 0, 0.65),
+    0 0 0 1px rgba(246, 201, 120, 0.65),
+    0 0 70px rgba(246, 201, 120, 0.36);
+}
+@keyframes polaroidFloat {
+  0%, 100% { transform: rotate(-2deg) translateY(0); }
+  50% { transform: rotate(1.4deg) translateY(-8px); }
+}
+.polaroid-hero img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  object-position: center 22%;
+  border-radius: 5px;
+}
+.polaroid-hero figcaption {
+  margin-top: 14px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.polaroid-cap-main {
+  font-family: var(--font-hand);
+  font-size: 1.65rem;
+  font-weight: 700;
+  color: #3a2012;
+  line-height: 1.15;
+}
+.polaroid-cap-sub {
+  font-family: var(--font-body);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #9e6b2e;
+}
+
 /* Mobile Polish */
 @media (max-width: 520px) {
   .hud-pill {
